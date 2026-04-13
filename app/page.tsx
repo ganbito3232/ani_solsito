@@ -23,10 +23,10 @@ export default function App() {
 
   const fetchSubjects = async () => {
     const { data } = await supabase.from("subjects").select("*");
-    setSubjects(data || []);
+    setSubjects(data as any || []);
   };
 
-  const updateStatus = async (id, current, newStatus) => {
+  const updateStatus = async (id: any, current: any, newStatus: any) => {
     const finalStatus = current === newStatus ? "pending" : newStatus;
 
     await supabase
@@ -39,11 +39,11 @@ export default function App() {
 
   // 📊 progreso total
   const total = subjects.length;
-  const passed = subjects.filter((s) => s.status === "passed").length;
+  const passed = subjects.filter((s: any) => s.status === "passed").length;
   const progress = total ? Math.round((passed / total) * 100) : 0;
 
   // 🧠 agrupar por semestre
-  const grouped = subjects.reduce((acc, subj) => {
+  const grouped: any = subjects.reduce((acc: any, subj: any) => {
     if (!acc[subj.semester]) acc[subj.semester] = [];
     acc[subj.semester].push(subj);
     return acc;
@@ -56,12 +56,12 @@ export default function App() {
 
   // 🧠 ordenar según dispositivo
   const sortedSemesters = semesterOrder
-    .filter((sem) => grouped[sem])
+    .filter((sem: any) => grouped[sem])
     .sort((a, b) => {
       if (!isMobile) return 0; // 💻 NO CAMBIAR ORDEN
 
-      const isComplete = (sem) =>
-        grouped[sem].every((s) => s.status === "passed");
+      const isComplete = (sem: any) =>
+        grouped[sem].every((s: any) => s.status === "passed");
 
       return isComplete(a) - isComplete(b);
     });
@@ -75,7 +75,7 @@ export default function App() {
       {/* SEMESTRES */}
       {sortedSemesters.map((sem) => {
         const allPassed = grouped[sem].every(
-          (s) => s.status === "passed"
+          (s: any) => s.status === "passed"
         );
 
         return (
@@ -100,7 +100,7 @@ export default function App() {
 
             {/* GRID */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {grouped[sem].map((subj) => (
+              {grouped[sem].map((subj: any) => (
                 <div
                   key={subj.id}
                   className={`p-4 rounded-2xl shadow-lg border backdrop-blur-md transition hover:scale-[1.02]
